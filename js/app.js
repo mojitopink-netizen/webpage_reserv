@@ -26,3 +26,17 @@ if (menuButton && primaryNav) {
   window.matchMedia("(min-width: 681px)").addEventListener("change", closeMenu);
 }
 
+const backToTopButton = document.querySelector(".back-to-top");
+
+if (backToTopButton) {
+  const updateBackToTopVisibility = () => {
+    const isScrolled = window.scrollY > 0;
+    backToTopButton.classList.toggle("is-visible", isScrolled);
+    backToTopButton.setAttribute("aria-hidden", String(!isScrolled));
+    backToTopButton.tabIndex = isScrolled ? 0 : -1;
+  };
+
+  updateBackToTopVisibility();
+  window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+}
+

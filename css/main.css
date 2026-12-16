@@ -52,7 +52,16 @@ button { font: inherit; }
 .button-outline:hover { background: #fff; }
 .button-light { color: var(--ink); background: #fff; }
 .button-light:hover { background: #f3f3ec; }
+.signup-link, .login-link { color: #5b6057; font-size: 13px; font-weight: 600; text-decoration: none; transition: color .2s ease; }
+.signup-link:hover, .login-link:hover { color: #81916c; }
+.admin-link { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 13px; border: 1px solid #d9ddd2; border-radius: 6px; color: #536442; font-size: 12px; font-weight: 700; text-decoration: none; transition: border-color .2s ease, background .2s ease; }
+.admin-link:hover { border-color: #aab69b; background: #eff1e9; }
 .menu-toggle { display: none; }
+
+/* Scroll-to-top control */
+.back-to-top { position: fixed; z-index: 25; right: 26px; bottom: 26px; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; color: #fff; background: #536442; box-shadow: 0 7px 22px rgba(36,41,31,.2); font-family: "DM Sans", sans-serif; font-size: 23px; line-height: 1; text-decoration: none; opacity: 0; visibility: hidden; transform: translateY(9px); transition: opacity .2s ease, visibility .2s ease, transform .2s ease, background .2s ease; }
+.back-to-top:hover { background: #435438; }
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
 
 /* Hero */
 .hero { display: grid; min-height: 620px; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; padding-top: 48px; padding-bottom: 70px; }
@@ -215,9 +224,9 @@ h2 { margin: 0; font-size: clamp(27px, 3.4vw, 40px); font-weight: 600; letter-sp
 @media (max-width: 680px) {
   html { scroll-padding-top: 72px; }
   .section-shell { width: calc(100% - 40px); }
-  .header-inner { position: relative; width: calc(100% - 40px); height: 68px; }
+  .header-inner { position: relative; display: grid; width: calc(100% - 40px); height: auto; min-height: 68px; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 7px; padding: 11px 0 10px; }
   .brand { font-size: 15px; }
-  .menu-toggle { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-left: auto; border: 1px solid #e2e5dc; border-radius: 6px; background: transparent; cursor: pointer; }
+  .menu-toggle { display: flex; width: 40px; height: 40px; grid-column: 2; grid-row: 1; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-left: 0; border: 1px solid #e2e5dc; border-radius: 6px; background: transparent; cursor: pointer; }
   .menu-toggle span { width: 16px; height: 1px; background: var(--ink); transition: transform .2s ease; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
@@ -225,9 +234,10 @@ h2 { margin: 0; font-size: clamp(27px, 3.4vw, 40px); font-weight: 600; letter-sp
   .primary-nav.is-open { display: flex; }
   .primary-nav a { padding: 13px 0; border-bottom: 1px solid #ecece6; font-size: 12px; }
   .primary-nav a:last-child { border-bottom: 0; }
-  .header-actions { gap: 12px; }
-  .header-actions .button { min-height: 36px; padding-inline: 12px; gap: 8px; font-size: 10px; }
-  .login-link { font-size: 11px; }
+  .header-actions { grid-column: 1 / -1; grid-row: 2; justify-content: flex-end; gap: 16px; }
+  .header-actions .button { display: none; }
+  .signup-link, .login-link { font-size: 11px; }
+  .admin-link { min-height: 32px; padding-inline: 11px; font-size: 10px; }
   .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 42px; padding-bottom: 36px; }
   .hero-copy { padding: 0; }
   .eyebrow { margin-bottom: 15px; font-size: 9px; }
@@ -287,6 +297,7 @@ h2 { margin: 0; font-size: clamp(27px, 3.4vw, 40px); font-weight: 600; letter-sp
   .footer-links a, .back-top { font-size: 9px; }
   .back-top { margin-left: auto; }
   .footer-bottom { flex-direction: column; gap: 6px; font-size: 7px; line-height: 1.6; }
+  .back-to-top { right: 16px; bottom: 16px; width: 43px; height: 43px; font-size: 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
