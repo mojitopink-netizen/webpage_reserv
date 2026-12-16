@@ -1,0 +1,47 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && auth.uid === $uid && (!data.exists() || newData.child('role').val() === data.child('role').val())",
+        ".validate": "newData.hasChildren(['displayName', 'email'])",
+        "displayName": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "email": { ".validate": "newData.isString() && newData.val().length <= 254" },
+        "phone": { ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 30)" },
+        "role": { ".validate": "!newData.exists() || newData.val() === 'customer'" },
+        "$other": { ".validate": false }
+      }
+    },
+    "services": {
+      ".read": true,
+      "$serviceId": {
+        ".write": "auth != null && auth.token.admin === true",
+        ".validate": "!newData.exists() || newData.hasChildren(['name', 'price', 'durationMinutes', 'isActive'])"
+      }
+    },
+    "bookings": {
+      "$bookingId": {
+        ".read": "auth != null && (data.child('uid').val() === auth.uid || auth.token.admin === true)",
+        ".write": "auth != null && auth.token.admin === true",
+        ".validate": "!newData.exists() || newData.hasChildren(['uid', 'serviceId', 'startAt', 'endAt', 'status', 'createdAt'])"
+      }
+    },
+    "settings": {
+      ".read": true,
+      "$key": {
+        ".write": "auth != null && auth.token.admin === true"
+      }
+    },
+    "slotClaims": {
+      "$serviceId": {
+        "$slotKey": {
+          ".read": "auth != null && auth.token.admin === true",
+          ".write": "auth != null && auth.token.admin === true"
+        }
+      }
+    }
+  }
+}
+
